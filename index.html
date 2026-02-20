@@ -275,6 +275,21 @@
             margin-top: 10px;
         }
         
+        .map-link {
+            display: inline-block;
+            background-color: #6276a3;
+            color: white !important;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .map-link:hover {
+            background-color: #4a5d8a;
+        }
+        
         @media (max-width: 600px) {
             .content {
                 padding: 20px;
@@ -355,9 +370,9 @@
                 
                 <div class="separator"></div>
                 
-                <div class="result-line">
+                <div class="result-line" style="text-align: center;">
                     <span class="result-label">نشان:</span>
-                    <a id="neshanLink" target="_blank" style="color: #0066cc; text-decoration: none;">مشاهده روی نقشه نشان</a>
+                    <a id="neshanLink" class="map-link" target="_blank">🗺️ مشاهده روی نقشه نشان</a>
                 </div>
                 
                 <div class="neshan-badge">
@@ -493,12 +508,8 @@
         const lat = position.coords.latitude;
         const lon = position.coords.longitude;
         
-        // ساخت لینک نشان (Neshan) به جای گوگل مپ
-        // فرمت لینک نشان: https://neshan.org/maps/@lat,lon,15z
+        // ✅ فرمت صحیح لینک نشان - این لینک نقشه را باز می‌کند
         const neshanMapUrl = `https://neshan.org/maps/@${lat},${lon},15z`;
-        
-        // همچنین می‌توانید از لینک جستجوی نشان استفاده کنید
-        // const neshanSearchUrl = `https://neshan.org/maps/place/${lat},${lon}`;
         
         // Update UI
         const btn = document.getElementById('locationBtn');
@@ -520,12 +531,20 @@
         document.getElementById('resultLat').textContent = lat.toFixed(6);
         document.getElementById('resultLon').textContent = lon.toFixed(6);
         
-        // تنظیم لینک نشان
+        // ✅ تنظیم لینک نشان - وقتی کلیک می‌کنید مستقیماً نقشه باز می‌شود
         const neshanLink = document.getElementById('neshanLink');
         neshanLink.href = neshanMapUrl;
-        neshanLink.textContent = 'مشاهده روی نقشه نشان';
+        neshanLink.textContent = '🗺️ کلیک کنید - مشاهده روی نقشه نشان';
+        neshanLink.style.fontWeight = 'bold';
+        neshanLink.style.color = 'white';
+        neshanLink.style.backgroundColor = '#6276a3';
+        neshanLink.style.padding = '12px 20px';
+        neshanLink.style.borderRadius = '8px';
+        neshanLink.style.display = 'inline-block';
+        neshanLink.style.margin = '10px 0';
+        neshanLink.style.textDecoration = 'none';
         
-        // Prepare text for copying - با لینک نشان
+        // Prepare text for copying - با لینک نشان قابل کلیک
         const copyText = `------------------------------
 SAPCODE: ${customerCode}
 ------------------------------
